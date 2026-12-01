@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
   <!-- TELA 0: LOGIN SEGURO (FIREBASE AUTH) -->
@@ -112,13 +112,13 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/></svg>
           <span>Dinheiro Guardado</span>
         </button>
-        <button class="nav-item" data-tab="relatorio" data-profile-type="normal" title="Relatório" onclick="switchTab('relatorio')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
-          <span>Relatório</span>
-        </button>
         <button class="nav-item" data-tab="simulacao" data-profile-type="normal" title="Simulação" onclick="switchTab('simulacao')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="12" y1="10" x2="14" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="12" y1="14" x2="14" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/><line x1="12" y1="18" x2="16" y2="18"/></svg>
           <span>Simulação</span>
+        </button>
+        <button class="nav-item" data-tab="relatorio" data-profile-type="normal" title="Relatório" onclick="switchTab('relatorio')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+          <span>Relatório</span>
         </button>
         <button class="nav-item hidden" data-tab="financiamento" data-profile-type="financing" title="Financiamento" onclick="switchTab('financiamento')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
@@ -297,21 +297,21 @@
 
           <!-- 4 Cards Superiores: Saldo Disponível, Mês Anterior, Ingressos Totais, Dízimo 10% -->
           <div class="kpi-grid">
-            <div class="card card-emerald-rich">
+            <div class="kpi-card card-emerald-rich">
               <div class="card-top-row">
                 <span class="kpi-label">SALDO DISPONÍVEL</span>
                 <span class="badge-pill-green" id="rec-saldo-status">Livre</span>
               </div>
-              <div class="big-number text-white" id="rec-saldo-disponivel">R$ 0,00</div>
+              <div class="kpi-value" id="rec-saldo-disponivel">R$ 0,00</div>
               <p class="muted-light">Valor disponível após débitos, gastos diários e reservas.</p>
             </div>
 
-            <div class="card card-emerald-soft">
+            <div class="kpi-card kpi-emerald-border">
               <div class="card-top-row">
-                <span class="mini-label">Sobrado do Mês Anterior</span>
+                <span class="kpi-label">SOBROU DO MÊS ANTERIOR</span>
                 <span class="badge badge-emerald">Automático</span>
               </div>
-              <div class="big-number" id="rec-carryover">R$ 0,00</div>
+              <div class="kpi-value" id="rec-carryover">R$ 0,00</div>
               <div class="carryover-desc-row">
                 <p class="muted-text">Somado automaticamente ao seu saldo total disponível.</p>
                 <button type="button" class="pencil-edit-btn" onclick="toggleCarryoverEdit()" title="Editar valor manualmente" aria-label="Editar valor manualmente">
@@ -330,20 +330,20 @@
               </div>
             </div>
 
-            <div class="card kpi-dark">
+            <div class="kpi-card kpi-navy-border">
               <div class="card-top-row">
                 <span class="kpi-label">RENDA MENSAL (SALÁRIO + EXTRA)</span>
               </div>
-              <div class="big-number text-white" id="rec-total-entradas">R$ 0,00</div>
-              <p class="muted-light">Base de cálculo integral para o dízimo (100%).</p>
+              <div class="kpi-value" id="rec-total-entradas">R$ 0,00</div>
+              <p class="muted-text">Base de cálculo integral para o dízimo (100%).</p>
             </div>
 
-            <div class="card card-amber-soft">
+            <div class="kpi-card kpi-amber-border">
               <div class="card-top-row">
-                <span class="mini-label">Dízimo (10%)</span>
+                <span class="kpi-label">DÍZIMO (10%)</span>
                 <span class="badge badge-amber" id="rec-dizimo-badge">Pendente</span>
               </div>
-              <div class="big-number" id="rec-dizimo-valor">R$ 0,00</div>
+              <div class="kpi-value" id="rec-dizimo-valor">R$ 0,00</div>
               <p class="muted-text">Calculado automaticamente: 10% sobre Salário + Renda Extra.</p>
             </div>
           </div>
@@ -1206,13 +1206,13 @@
         <span>🐷</span>
         <small>Reserva</small>
       </button>
-      <button class="m-nav-item" data-tab="relatorio" data-profile-type="normal" onclick="switchTab('relatorio')">
-        <span>📑</span>
-        <small>Relatório</small>
-      </button>
       <button class="m-nav-item" data-tab="simulacao" data-profile-type="normal" onclick="switchTab('simulacao')">
         <span>🧮</span>
         <small>Simular</small>
+      </button>
+      <button class="m-nav-item" data-tab="relatorio" data-profile-type="normal" onclick="switchTab('relatorio')">
+        <span>📑</span>
+        <small>Relatório</small>
       </button>
       <button class="m-nav-item hidden" data-tab="financiamento" data-profile-type="financing" onclick="switchTab('financiamento')">
         <span>🚗</span>
@@ -1522,6 +1522,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="firebase-config.js?v=2"></script>
   <script src="seed.js?v=2"></script>
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

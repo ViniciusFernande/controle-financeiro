@@ -944,6 +944,7 @@ body {
   border-color: var(--navy);
 }
 
+.kpi-emerald-border { border-top: 3px solid var(--emerald); }
 .kpi-navy-border { border-top: 3px solid var(--navy); }
 .kpi-red-border { border-top: 3px solid var(--red); }
 .kpi-amber-border { border-top: 3px solid var(--amber); }

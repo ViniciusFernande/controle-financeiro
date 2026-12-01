@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fersales-financas-v13';
+const CACHE_NAME = 'fersales-financas-v17';
 const STATIC_ASSETS = [
   './',
   './index.html',

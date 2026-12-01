@@ -394,8 +394,16 @@ function populateDateSelectors() {
   updateDateNavButtons();
 }
 
+function getTodayISO() {
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2, '0');
+  const dd = String(today.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
 function setDefaultFormDates() {
-  const iso = `${currentYear}-${String(currentMonth).padStart(2, '0')}-14`;
+  const iso = getTodayISO();
   const inlineDate = document.getElementById('inline-exp-date');
   const resDate = document.getElementById('res-date');
   if (inlineDate) inlineDate.value = iso;
@@ -1038,7 +1046,7 @@ function openExtraModal() {
   document.getElementById('m-ext-id').value = '';
   document.getElementById('m-ext-desc').value = '';
   document.getElementById('m-ext-val').value = '';
-  document.getElementById('m-ext-date').value = `${currentYear}-${String(currentMonth).padStart(2, '0')}-14`;
+  document.getElementById('m-ext-date').value = getTodayISO();
   document.getElementById('modal-extra').classList.remove('hidden');
 }
 
@@ -1637,11 +1645,7 @@ function openExpenseModal(editId = null) {
     document.getElementById('m-exp-id').value = '';
     document.getElementById('m-exp-desc').value = '';
     document.getElementById('m-exp-val').value = '';
-    const today = new Date();
-    const yyyy = today.getFullYear();
-    const mm = String(today.getMonth() + 1).padStart(2, '0');
-    const dd = String(today.getDate()).padStart(2, '0');
-    document.getElementById('m-exp-date').value = `${yyyy}-${mm}-${dd}`;
+    document.getElementById('m-exp-date').value = getTodayISO();
     catSel.value = cats[0] || 'Outros';
   }
   document.getElementById('modal-expense').classList.remove('hidden');
