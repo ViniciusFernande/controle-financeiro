@@ -2,8 +2,9 @@ let db = {};
 window.currentAuthUser = null;
 let activeProfile = null;
 let activeTab = 'dashboard';
-let currentYear = 2026;
-let currentMonth = 11; // Novembro 2026
+const _now = new Date();
+let currentYear = Math.max(2026, _now.getFullYear());
+let currentMonth = _now.getMonth() + 1;
 let fixedFilter = 'all';
 let expenseCatFilter = 'Todos';
 let extraExpanded = false;
@@ -357,6 +358,7 @@ async function logoutFirebase() {
 }
 
 const AVAILABLE_YEARS = [2026, 2027, 2028, 2029, 2030];
+if (!AVAILABLE_YEARS.includes(currentYear)) AVAILABLE_YEARS.push(currentYear);
 
 function populateDateSelectors() {
   const monthOpts = MONTHS_PT.map((name, idx) =>
